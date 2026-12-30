@@ -10,6 +10,8 @@ NSString *kMRABundleIdentifier = @"bundleIdentifier";
 NSString *kMRAParentApplicationBundleIdentifier =
     @"parentApplicationBundleIdentifier";
 NSString *kMRAPlaying = @"playing";
+NSString *kMRADisplayName = @"displayName";
+NSString *kMRANowPlaying = @"nowPlaying";
 
 NSString *kMRADurationMicros = @"durationMicros";
 NSString *kMRAElapsedTimeMicros = @"elapsedTimeMicros";

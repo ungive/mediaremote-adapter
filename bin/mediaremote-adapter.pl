@@ -25,6 +25,7 @@ TEST_CLIENT_PATH: (optional)
 FUNCTION:
   stream   Streams now playing information (as diff by default)
   get      Prints now playing information once with all available metadata
+  list     Lists the applications that provide now playing information
   send     Sends a command to the now playing application
   seek     Seeks to a specific timeline position
   shuffle  Sets the shuffle mode
@@ -76,6 +77,8 @@ OPTIONS:
     --human-readable, -h: Makes values human-readable. Use only for debugging.
       The JSON output is pretty-printed and the following keys are adapted:
       "artworkData" -> Binary data is truncated to a shorter representation
+  list
+    --human-readable, -h: Pretty-prints the JSON output
   send
     --force, -f: Skip validation and always try to send the command
 
@@ -126,6 +129,7 @@ my $function_name = shift @ARGV or fail "Missing function name";
 fail "Invalid function name: '$function_name'"
   unless $function_name eq "stream"
   || $function_name eq "get"
+  || $function_name eq "list"
   || $function_name eq "send"
   || $function_name eq "seek"
   || $function_name eq "shuffle"
@@ -257,6 +261,18 @@ elsif ($function_name eq "get") {
     }
     elsif ($key eq "bundle-id") {
       set_env_option_value($options, $key);
+    }
+    else {
+      fail "Unrecognized option '$key'";
+    }
+  }
+  $symbol_name = env_func($symbol_name);
+}
+elsif ($function_name eq "list") {
+  my $options = parse_options(0);
+  foreach my $key (keys %{$options}) {
+    if ($key eq "human-readable" || $key eq "h") {
+      set_env_option($options, "human-readable");
     }
     else {
       fail "Unrecognized option '$key'";

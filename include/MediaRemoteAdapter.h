@@ -15,6 +15,8 @@ extern NSString *kMRAProcessIdentifier;
 extern NSString *kMRABundleIdentifier;
 extern NSString *kMRAParentApplicationBundleIdentifier;
 extern NSString *kMRAPlaying;
+extern NSString *kMRADisplayName;
+extern NSString *kMRANowPlaying;
 
 extern NSString *kMRADurationMicros;
 extern NSString *kMRAElapsedTimeMicros;
@@ -71,6 +73,11 @@ extern NSString *kMRACommand_Options;
 // Data is encoded as a JSON dictionary or "null" when there is no information.
 extern void adapter_get();
 extern void adapter_get_env();
+
+// Prints the applications that currently provide now playing information.
+// Data is encoded as a JSON list of dictionaries, which may be empty.
+extern void adapter_list();
+extern void adapter_list_env();
 
 // Streams MediaRemote now playing updates to stdout.
 // Each update is printed on a separate lined, encoded as a JSON dictionary.

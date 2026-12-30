@@ -19,6 +19,7 @@ set(ADAPTER_SOURCES
     src/adapter/get.m
     src/adapter/globals.m
     src/adapter/keys.m
+    src/adapter/list.m
     src/adapter/now_playing.m
     src/adapter/repeat.m
     src/adapter/seek.m
