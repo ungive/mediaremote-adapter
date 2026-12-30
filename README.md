@@ -112,6 +112,7 @@ The framework and test executable are built for the following architectures:
 ## Commands
 
 - [get](#get)
+- [list](#list)
 - [stream](#stream)
 - [send COMMAND](#send-command)
 - [seek POSITION](#seek-position)
@@ -249,6 +250,40 @@ image data per update.
 `--human-readable`/`-h`&ensp;Makes values human-readable. Use only for debugging.
 The JSON output is pretty-printed and the following keys are adapted:
 - `artworkData`: Binary data is truncated to a shorter representation
+
+---
+
+### list
+
+Prints the applications that currently provide now playing information,
+without any of their metadata.
+This includes applications that are not the now playing application.
+
+Output is encoded as JSON and characterized by a list of dictionaries,
+or an empty list (`[]`) when no application provides now playing information.
+Each dictionary has the following keys:
+
+`bundleIdentifier`
+`displayName`
+`nowPlaying`
+`parentApplicationBundleIdentifier`
+`processIdentifier`
+
+The `bundleIdentifier`, `parentApplicationBundleIdentifier`
+and `processIdentifier` keys have the same values
+as in the output of `get --bundle-id`,
+so the information of an application can be read
+by passing its `bundleIdentifier` to `get --bundle-id`.
+The `parentApplicationBundleIdentifier` key is `null`
+when the application has no parent application.
+The `displayName` key is missing
+when the application has no display name.
+The `nowPlaying` key is `true` for the now playing application,
+which is the application that `get` reports, and `false` otherwise.
+
+**Options**
+
+`--human-readable`/`-h`&ensp;Pretty-prints the JSON output. Use only for debugging.
 
 ---
 
