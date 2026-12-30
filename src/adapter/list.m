@@ -72,16 +72,16 @@ void adapter_list() {
                                         dispatch_semaphore_signal(
                                             informationRead);
                                       });
-        // The information is only used to skip the test client, so a client
-        // that does not answer in time is still listed.
-        if (dispatch_semaphore_wait(informationRead, timeout) == 0) {
-            // The test client is an executable without a bundle, so it can
-            // only be recognized by the service identifier that it publishes.
-            NSString *serviceIdentifier =
-                information[kMRMediaRemoteNowPlayingInfoServiceIdentifier];
-            if ([serviceIdentifier isEqualToString:@(TEST_CLIENT_BUNDLE_ID)]) {
+        // The test client is an executable without a bundle, so it can only
+        // be recognized by the service identifier that it publishes. A client
+        // with a bundle that does not answer in time is still listed.
+        if (dispatch_semaphore_wait(informationRead, timeout) != 0) {
+            if (!clientBundleID) {
                 continue;
             }
+        } else if ([information[kMRMediaRemoteNowPlayingInfoServiceIdentifier]
+                       isEqualToString:@(TEST_CLIENT_BUNDLE_ID)]) {
+            continue;
         }
 
         NSString *displayName = nil;
