@@ -90,6 +90,7 @@ void adapter_send(int command) {
     NSString *force_option = getEnvOption(@"force");
     const bool force = force_option != nil;
 
+    requireNowPlayingProcess();
     if (!force) {
         validateCommand(command);
     }

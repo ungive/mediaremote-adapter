@@ -347,6 +347,11 @@ or when enumerating the supported commands times out.
 `--force`/`-f`&ensp;Skips validation and always trys to send the command,
 regardless of whether it is supported or enabled
 
+`--pid=PID`&ensp;Fails without sending the command,
+unless the process with the given identifier is the now playing application.
+Use the `processIdentifier` key of the `get` output.
+The `seek`, `shuffle`, `repeat` and `speed` commands also accept this option
+
 ---
 
 ### seek POSITION

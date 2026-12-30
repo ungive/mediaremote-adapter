@@ -78,6 +78,9 @@ OPTIONS:
       "artworkData" -> Binary data is truncated to a shorter representation
   send
     --force, -f: Skip validation and always try to send the command
+  send, seek, shuffle, repeat, speed
+    --pid=PID: Fails without sending, unless the process with the given
+      identifier is the now playing application
 
 Examples (script name and framework path omitted):
   stream --no-diff --debounce=100
@@ -191,12 +194,27 @@ sub set_env_option_value {
   set_env_option_unsafe($key, $value);
 }
 
+sub parse_pid_option {
+  my $options = parse_options(0);
+  foreach my $key (keys %{$options}) {
+    if ($key eq "pid") {
+      set_env_option_value($options, $key);
+    }
+    else {
+      fail "Unrecognized option '$key'";
+    }
+  }
+}
+
 my $symbol_name = "adapter_$function_name";
 if ($function_name eq "send") {
   my $options = parse_options(0);
   foreach my $key (keys %{$options}) {
     if ($key eq "force" || $key eq "f") {
       set_env_option($options, "force");
+    }
+    elsif ($key eq "pid") {
+      set_env_option_value($options, $key);
     }
     else {
       fail "Unrecognized option '$key'";
@@ -265,24 +283,28 @@ elsif ($function_name eq "get") {
   $symbol_name = env_func($symbol_name);
 }
 elsif ($function_name eq "seek") {
+  parse_pid_option();
   my $position = shift @ARGV;
   fail "Missing position for '$function_name' command" unless defined $position;
   set_env_param($symbol_name, 0, "position", "$position");
   $symbol_name = env_func($symbol_name);
 }
 elsif ($function_name eq "shuffle") {
+  parse_pid_option();
   my $mode = shift @ARGV;
   fail "Missing mode for '$function_name' command" unless defined $mode;
   set_env_param($symbol_name, 0, "mode", "$mode");
   $symbol_name = env_func($symbol_name);
 }
 elsif ($function_name eq "repeat") {
+  parse_pid_option();
   my $mode = shift @ARGV;
   fail "Missing mode for '$function_name' command" unless defined $mode;
   set_env_param($symbol_name, 0, "mode", "$mode");
   $symbol_name = env_func($symbol_name);
 }
 elsif ($function_name eq "speed") {
+  parse_pid_option();
   my $speed = shift @ARGV;
   fail "Missing speed for '$function_name' command" unless defined $speed;
   set_env_param($symbol_name, 0, "speed", "$speed");

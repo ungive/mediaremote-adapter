@@ -18,6 +18,7 @@ void adapter_speed(int speed) {
         failf(@"Negative values are not allowed: %d", speed);
     }
 
+    requireNowPlayingProcess();
     g_mediaRemote.setPlaybackSpeed(speed);
 
     waitForCommandCompletion();

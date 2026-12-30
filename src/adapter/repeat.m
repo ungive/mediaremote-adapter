@@ -32,6 +32,7 @@ void adapter_repeat(MRARepeatMode mode) {
         failf(@"Invalid repeat mode: %d", (int)mode);
     }
 
+    requireNowPlayingProcess();
     g_mediaRemote.setRepeatMode((int)mode);
 
     waitForCommandCompletion();

@@ -10,6 +10,10 @@
 // MediaRemote command to actually be sent to the now playing application.
 void waitForCommandCompletion();
 
+// Fails unless the process from the "pid" option is the now playing
+// application. Does nothing when the option is not given.
+void requireNowPlayingProcess();
+
 // Converts raw MediaRemote now playing information to adapter keys.
 // Optionally replaces keys with time values with microseconds equivalents.
 NSMutableDictionary *convertNowPlayingInformation(NSDictionary *information,

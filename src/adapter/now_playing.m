@@ -4,9 +4,11 @@
 #import "now_playing.h"
 
 #import "MediaRemoteAdapter.h"
+#import "adapter/env.h"
 #import "adapter/globals.h"
 #import "adapter/keys.h"
 #import "private/MediaRemote.h"
+#import "utility/helpers.h"
 
 #define WAIT_TIMEOUT_MILLIS 2000
 
@@ -21,6 +23,33 @@ void waitForCommandCompletion() {
     dispatch_time_t timeout =
         dispatch_time(DISPATCH_TIME_NOW, WAIT_TIMEOUT_MILLIS * NSEC_PER_MSEC);
     dispatch_semaphore_wait(semaphore, timeout);
+}
+
+void requireNowPlayingProcess() {
+    NSString *option = getEnvOption(@"pid");
+    if (option == nil) {
+        return;
+    }
+    NSNumber *expected = getEnvOptionInt(@"pid");
+    if (expected == nil) {
+        failf(@"Invalid process identifier: %@", option);
+    }
+
+    __block int pid = 0;
+    id semaphore = dispatch_semaphore_create(0);
+    g_mediaRemote.getNowPlayingApplicationPID(
+        g_serialdispatchQueue, ^(int result) {
+          pid = result;
+          dispatch_semaphore_signal(semaphore);
+        });
+    dispatch_time_t timeout =
+        dispatch_time(DISPATCH_TIME_NOW, WAIT_TIMEOUT_MILLIS * NSEC_PER_MSEC);
+    if (dispatch_semaphore_wait(semaphore, timeout) != 0) {
+        fail(@"Reading the now playing application timed out");
+    }
+    if (pid != [expected intValue]) {
+        failf(@"Process %@ is not the now playing application", expected);
+    }
 }
 
 NSNumber *getElapsedTimeNow(NSDictionary *information) {

@@ -18,6 +18,7 @@ void adapter_seek(long position) {
         failf(@"Negative values are not allowed: %d", position);
     }
 
+    requireNowPlayingProcess();
     g_mediaRemote.setElapsedTime(position / 1000000.0);
 
     waitForCommandCompletion();

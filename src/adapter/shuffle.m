@@ -32,6 +32,7 @@ void adapter_shuffle(MRAShuffleMode mode) {
         failf(@"Invalid shuffle mode: %d", (int)mode);
     }
 
+    requireNowPlayingProcess();
     g_mediaRemote.setShuffleMode((int)mode);
 
     waitForCommandCompletion();
